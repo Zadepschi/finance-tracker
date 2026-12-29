@@ -1,0 +1,130 @@
+
+@use '../../../app/styles/variables' as *;
+
+.summaryGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: 8px;
+  flex-shrink: 0;
+}
+
+.summaryCard {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  min-height: 60px;
+  padding: 8px 11px;
+
+  background: $color-surface;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+
+  box-shadow: $shadow-sm;
+
+  transition:
+    transform $transition-fast,
+    box-shadow $transition-fast;
+
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: $shadow-md;
+  }
+}
+
+.summaryIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  flex-shrink: 0;
+
+  width: 30px;
+  height: 30px;
+
+  border-radius: 8px;
+
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.balanceCard .summaryIcon {
+  color: $color-primary;
+  background: $color-primary-soft;
+}
+
+.incomeCard .summaryIcon {
+  color: $color-income;
+  background: $color-income-soft;
+}
+
+.expenseCard .summaryIcon {
+  color: $color-expense;
+  background: $color-expense-soft;
+}
+
+.transactionsCard .summaryIcon {
+  color: $color-warning;
+  background: $color-warning-soft;
+}
+
+.cardContent {
+  min-width: 0;
+}
+
+.summaryLabel {
+  display: block;
+  margin-bottom: 2px;
+
+  color: $color-text-secondary;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.summaryValue {
+  display: block;
+
+  color: $color-text;
+  font-size: 16px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 1024px) {
+  .summaryGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 480px) {
+  .summaryGrid {
+    gap: 7px;
+    margin-bottom: 6px;
+  }
+
+  .summaryCard {
+    min-height: 54px;
+    padding: 7px 8px;
+    gap: 7px;
+  }
+
+  .summaryIcon {
+    width: 26px;
+    height: 26px;
+    font-size: 13px;
+  }
+
+  .summaryValue {
+    font-size: 14px;
+  }
+
+  .summaryLabel {
+    font-size: 10px;
+  }
+}

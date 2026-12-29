@@ -1,0 +1,150 @@
+@use '../../../app/styles/variables' as *;
+
+.transactionsPanel {
+  height: 100%;
+  min-height: 0;
+
+  padding: 18px;
+
+  background: $color-surface;
+
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+
+  box-shadow: $shadow-sm;
+
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+}
+
+.stateMessage {
+  display: flex;
+  flex-direction: column;
+
+  align-items: center;
+  justify-content: center;
+
+  min-height: 250px;
+
+  padding: 25px;
+
+  text-align: center;
+
+  color: $color-text-secondary;
+
+  p {
+    margin: 8px 0 0;
+    font-size: 13px;
+  }
+
+  h3 {
+    margin: 12px 0 0;
+
+    color: $color-text;
+
+    font-size: 16px;
+  }
+}
+
+.stateIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 48px;
+  height: 48px;
+
+  background: $color-primary-soft;
+  color: $color-primary;
+
+  border-radius: 13px;
+
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.errorState {
+  .stateIcon {
+    background: $color-expense-soft;
+    color: $color-expense;
+  }
+}
+
+.loader {
+  width: 30px;
+  height: 30px;
+
+  border: 3px solid #dbeafe;
+  border-top-color: $color-primary;
+
+  border-radius: 50%;
+
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.retryButton {
+  margin-top: 14px;
+
+  padding: 8px 14px;
+
+  background: $color-primary;
+  color: #ffffff;
+
+  border: none;
+  border-radius: 8px;
+
+  font-size: 11px;
+  font-weight: 700;
+
+  &:hover {
+    background: $color-primary-hover;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-primary;
+    outline-offset: 2px;
+  }
+}
+
+.transactionsScroll {
+  flex: 1;
+  min-height: 0;
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  padding-right: 5px;
+}
+
+/* TABLET */
+@media (max-width: 1100px) {
+  .transactionsPanel {
+    height: 600px;
+    min-height: 600px;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 760px) {
+  .transactionsPanel {
+    height: 550px;
+    min-height: 550px;
+
+    padding: 16px;
+  }
+}
+
+/* VERY SMALL MOBILE */
+@media (max-width: 360px) {
+  .transactionsPanel {
+    padding: 13px;
+  }
+}

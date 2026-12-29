@@ -1,0 +1,31 @@
+.transactionForm {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.formTitle {
+  margin: 0 0 4px;
+
+  font-size: 21px;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.submitButton {
+  width: 100%;
+  margin-top: 2px;
+}
+
+/* VERY SMALL MOBILE */
+
+@media (max-width: 360px) {
+  .transactionForm {
+    gap: 7px;
+  }
+
+  .formTitle {
+    margin-bottom: 2px;
+    font-size: 18px;
+  }
+}

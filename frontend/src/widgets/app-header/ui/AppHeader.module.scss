@@ -1,0 +1,111 @@
+
+@use '../../../app/styles/variables' as *;
+
+.appHeader {
+  position: relative;
+
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+
+  padding: 6px 4px 14px;
+
+  flex-shrink: 0;
+  gap: 16px;
+
+  h1 {
+    margin: 0;
+
+    font-size: clamp(20px, 3vw, 30px);
+    line-height: 1.05;
+    letter-spacing: -0.04em;
+  }
+}
+
+.eyebrow {
+  display: inline-block;
+
+  margin-bottom: 5px;
+
+  color: $color-primary;
+
+  font-size: 11px;
+  font-weight: 800;
+
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.headerSubtitle {
+  margin: 6px 0 0;
+
+  color: $color-text-secondary;
+
+  font-size: 14px;
+  line-height: 1.4;
+}
+
+.langButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-width: 50px;
+  height: 38px;
+  padding: 0 13px;
+  margin-top: 1px;
+
+  background: $color-surface;
+  color: $color-text;
+
+  border: 1px solid $color-border;
+  border-radius: 10px;
+
+  box-shadow: $shadow-sm;
+
+  font-size: 12px;
+  font-weight: 800;
+
+  transition:
+    background $transition-fast,
+    border-color $transition-fast,
+    transform $transition-fast;
+
+  &:hover {
+    background: $color-primary-soft;
+    border-color: #bfdbfe;
+    transform: translateY(-1px);
+  }
+
+  &:focus-visible {
+    outline: 2px solid $color-primary;
+    outline-offset: 3px;
+  }
+}
+
+@media (max-width: 768px) {
+  .appHeader {
+    padding: 7px 3px 18px;
+
+    h1 {
+      font-size: 28px;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .appHeader {
+    align-items: flex-start;
+    gap: 10px;
+
+    h1 {
+      font-size: 25px;
+    }
+  }
+
+  .langButton {
+    min-width: 44px;
+    height: 36px;
+    padding: 0 10px;
+  }
+}

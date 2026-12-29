@@ -1,0 +1,55 @@
+
+// Colors
+$color-bg: #f4f6f8;
+$color-surface: #ffffff;
+$color-surface-soft: #f8fafc;
+
+$color-text: #111827;
+$color-text-secondary: #64748b;
+$color-text-muted: #94a3b8;
+
+$color-border: #e5e7eb;
+
+$color-primary: #2563eb;
+$color-primary-hover: #1d4ed8;
+$color-primary-soft: #eff6ff;
+
+$color-income: #16a34a;
+$color-income-soft: #f0fdf4;
+
+$color-expense: #dc2626;
+$color-expense-soft: #fef2f2;
+
+$color-warning: #f59e0b;
+$color-warning-soft: #fffbeb;
+
+// Typography
+$font-main: 'Inter', sans-serif;
+
+$font-size-xs: 12px;
+$font-size-sm: 14px;
+$font-size-base: 16px;
+$font-size-lg: 18px;
+$font-size-xl: 20px;
+$font-size-2xl: 24px;
+$font-size-3xl: 30px;
+
+// Border radius
+$radius-sm: 8px;
+$radius-md: 12px;
+$radius-lg: 16px;
+$radius-xl: 20px;
+
+// Shadows
+$shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+$shadow-md: 0 10px 30px rgba(15, 23, 42, 0.08);
+$shadow-lg: 0 20px 50px rgba(15, 23, 42, 0.12);
+
+// Transitions
+$transition-fast: 0.2s ease;
+$transition-normal: 0.3s ease;
+
+// Layout
+$container-max-width: 1440px;
+$mobile-breakpoint: 768px;
+$tablet-breakpoint: 1024px;

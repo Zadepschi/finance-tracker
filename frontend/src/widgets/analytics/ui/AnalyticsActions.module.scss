@@ -1,0 +1,88 @@
+@use '../../../app/styles/variables' as *;
+
+.analyticsActions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+
+  gap: 10px;
+
+  flex-shrink: 0;
+}
+
+.analyticsButton {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+
+  align-items: center;
+
+  gap: 9px;
+
+  min-width: 0;
+  padding: 11px;
+
+  background: $color-surface;
+  color: $color-text;
+
+  border: 1px solid $color-border;
+  border-radius: 11px;
+
+  box-shadow: $shadow-sm;
+
+  text-align: left;
+
+  transition:
+    border-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+
+  &:hover {
+    border-color: #bfdbfe;
+
+    transform: translateY(-2px);
+
+    box-shadow: $shadow-md;
+  }
+}
+
+.analyticsButtonIcon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 36px;
+  height: 36px;
+
+  background: $color-primary-soft;
+  color: $color-primary;
+
+  border-radius: 9px;
+
+  font-size: 16px;
+  font-weight: 800;
+}
+
+/* TABLET */
+@media (max-width: 1100px) {
+  .analyticsActions {
+    gap: 8px;
+  }
+
+  .analyticsButton {
+    padding: 8px;
+    gap: 7px;
+  }
+
+  .analyticsButtonIcon {
+    width: 30px;
+    height: 30px;
+
+    font-size: 13px;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 760px) {
+  .analyticsActions {
+    grid-template-columns: 1fr;
+  }
+}

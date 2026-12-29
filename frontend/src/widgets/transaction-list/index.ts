@@ -1,0 +1,1 @@
+export { default as TransactionsWidget } from './ui/TransactionsWidget';
