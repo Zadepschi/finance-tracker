@@ -14,7 +14,7 @@ interface TransactionFormSectionProps {
   editingTransaction: Transaction | null;
   onAddTransaction: (
     data: CreateTransactionDto & { _id?: string },
-  ) => void;
+  ) => Promise<boolean>;
   onCancelEdit: () => void;
 }
 
@@ -40,9 +40,10 @@ function TransactionFormSection({
       </div>
 
       <TransactionForm
-        editingTransaction={editingTransaction}
-        onAddTransaction={onAddTransaction}
-      />
+  key={editingTransaction?._id ?? 'new'}
+  editingTransaction={editingTransaction}
+  onAddTransaction={onAddTransaction}
+/>
     </section>
   );
 }

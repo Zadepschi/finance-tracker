@@ -1,5 +1,5 @@
 
-import { useEffect, useState, type FormEvent } from 'react';
+import { useState, type FormEvent } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import {
@@ -24,8 +24,17 @@ interface TransactionFormProps {
   editingTransaction: Transaction | null;
   onAddTransaction: (
     data: CreateTransactionDto & { _id?: string },
-  ) => void;
+  ) => Promise<boolean>;
 }
+
+const getTodayDate = (): string => {
+  const today = new Date();
+  const year = today.getFullYear();
+  const month = String(today.getMonth() + 1).padStart(2, '0');
+  const day = String(today.getDate()).padStart(2, '0');
+
+  return `${year}-${month}-${day}`;
+};
 
 function TransactionForm({
   editingTransaction,
@@ -33,58 +42,81 @@ function TransactionForm({
 }: TransactionFormProps) {
   const { t } = useTranslation();
 
-  const [type, setType] = useState<TransactionType>('expense');
-  const [amount, setAmount] = useState('');
-  const [category, setCategory] = useState<TransactionCategory | ''>('');
-  const [date, setDate] = useState(
-    new Date().toISOString().slice(0, 10),
+  const [type, setType] = useState<TransactionType>(
+    editingTransaction?.type ?? 'expense',
   );
-  const [description, setDescription] = useState('');
+
+  const [amount, setAmount] = useState(
+    editingTransaction ? String(editingTransaction.amount) : '',
+  );
+
+  const [category, setCategory] = useState<TransactionCategory | ''>(
+    editingTransaction?.category ?? '',
+  );
+
+  const [date, setDate] = useState(
+    editingTransaction?.date.slice(0, 10) ?? getTodayDate(),
+  );
+
+  const [description, setDescription] = useState(
+    editingTransaction?.description ?? '',
+  );
+
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const categories =
     type === 'income'
       ? INCOME_CATEGORIES
       : EXPENSE_CATEGORIES;
 
-  useEffect(() => {
-    if (editingTransaction) {
-      setType(editingTransaction.type);
-      setAmount(String(editingTransaction.amount));
-      setCategory(editingTransaction.category);
-      setDate(editingTransaction.date.slice(0, 10));
-      setDescription(editingTransaction.description || '');
-    }
-  }, [editingTransaction]);
-
   const resetForm = () => {
     setType('expense');
     setAmount('');
     setCategory('');
-    setDate(new Date().toISOString().slice(0, 10));
+    setDate(getTodayDate());
     setDescription('');
   };
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
 
-    if (!amount || !category) return;
+    const parsedAmount = Number(amount);
+
+    if (
+      !amount.trim() ||
+      !Number.isFinite(parsedAmount) ||
+      parsedAmount <= 0 ||
+      !category ||
+      !date
+    ) {
+      return;
+    }
 
     const transactionData: CreateTransactionDto & {
       _id?: string;
     } = {
       type,
-      amount: Number.parseFloat(amount),
+      amount: parsedAmount,
       category,
       date,
-      description,
+      description: description.trim(),
     };
 
     if (editingTransaction?._id) {
       transactionData._id = editingTransaction._id;
     }
 
-    onAddTransaction(transactionData);
-    resetForm();
+    try {
+      setIsSubmitting(true);
+
+      const success = await onAddTransaction(transactionData);
+
+      if (success) {
+        resetForm();
+      }
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const categoryOptions = categories.map((item) => ({
@@ -119,7 +151,7 @@ function TransactionForm({
         label={t('Amount')}
         name="amount"
         type="number"
-        min="0"
+        min="0.01"
         step="0.01"
         value={amount}
         onChange={(event) => setAmount(event.target.value)}
@@ -154,8 +186,18 @@ function TransactionForm({
         onChange={(event) => setDescription(event.target.value)}
       />
 
-      <Button type="submit" className={styles.submitButton}>
-        {t(editingTransaction ? 'Update Transaction' : 'Add Transaction')}
+      <Button
+        type="submit"
+        className={styles.submitButton}
+        disabled={isSubmitting}
+      >
+        {t(
+          isSubmitting
+            ? 'Saving'
+            : editingTransaction
+              ? 'Update Transaction'
+              : 'Add Transaction',
+        )}
       </Button>
     </form>
   );

@@ -90,43 +90,49 @@ function DashboardPage() {
     void i18n.changeLanguage(nextLanguage);
   };
 
-  const handleAddOrUpdate = async (
-    data: CreateTransactionDto & { _id?: string },
-  ) => {
-    try {
-      if (data._id) {
-        await updateTransaction(data._id, data);
-
-        await Swal.fire({
-          title: t('Updated!'),
-          text: t('The transaction has been updated.'),
-          icon: 'success',
-          confirmButtonColor: '#2563eb',
-        });
-      } else {
-        await createTransaction(data);
-
-        await Swal.fire({
-          title: t('Added!'),
-          text: t('The transaction has been added.'),
-          icon: 'success',
-          confirmButtonColor: '#2563eb',
-        });
-      }
-
-      stopEditing();
-      await fetchTransactions();
-    } catch (error) {
-      console.error('Transaction save error:', error);
+ 
+const handleAddOrUpdate = async (
+  data: CreateTransactionDto & { _id?: string },
+): Promise<boolean> => {
+  try {
+    if (data._id) {
+      await updateTransaction(data._id, data);
 
       await Swal.fire({
-        title: t('Error'),
-        text: t('Failed to save the transaction'),
-        icon: 'error',
-        confirmButtonColor: '#dc2626',
+        title: t('Updated!'),
+        text: t('The transaction has been updated.'),
+        icon: 'success',
+        confirmButtonColor: '#2563eb',
+      });
+    } else {
+      await createTransaction(data);
+
+      await Swal.fire({
+        title: t('Added!'),
+        text: t('The transaction has been added.'),
+        icon: 'success',
+        confirmButtonColor: '#2563eb',
       });
     }
-  };
+
+    await fetchTransactions();
+    stopEditing();
+
+    return true;
+  } catch (error) {
+    console.error('Transaction save error:', error);
+
+    await Swal.fire({
+      title: t('Error'),
+      text: t('Failed to save the transaction'),
+      icon: 'error',
+      confirmButtonColor: '#dc2626',
+    });
+
+    return false;
+  }
+};
+
 
   const handleDelete = async (id: string) => {
     const result = await Swal.fire({
